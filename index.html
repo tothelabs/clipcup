@@ -15,7 +15,9 @@
       /* Card */ .content-card { width: 100%; height: 100%; border: 0.5px solid #656565; padding: 15px; display: flex; flex-direction: column; gap: 10px; animation: showItem 0.75s ease; }
       
       /* 4. Page */
-      /* Project */ .project-page { display: none; }
+      /* Project */ .project-page { display: none; flex-direction: column; animation: showItem 0.5s ease; }
+      .create-project-btn { background: #f4f4f4; border: 0.5px solid #eee; border-radius: 5px; padding: 3.75px; display: flex; justify-content: center; align-items: center; font-size: 1.15rem; font-weight: 500; gap: 5px; transition: 0.2s ease-out; }
+      .create-project-btn:active { background: transparent; }
       
       /* 5. Animation */
       @keyframes showItem { 0% { opacity: 0; transform: translate(0, 50px); } 100% { opacity: 1; transform: translate(0, 0); } }
@@ -25,7 +27,7 @@
   </head>
   <body style="background: #252525;">
     <!-- Content Card -->
-    <main class="content-card-wrapper">
+    <main class="content-card-wrapper" id="home">
       <div style="position: sticky; background: #252525; padding: 10px; display: flex; justify-content: space-between; align-items: center; top: 0; left: 0; z-index: 100;">
         <div style="width: 50px; height: 50px; overflow: hidden; border-radius: 10px;" onclick="window.location.reload();"><img src="img/clipcupicon.jpg" alt="ClipCup Icon" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy"></div>
         <div style="display: flex; justify-content: center; align-items: center; gap: 10px;">
@@ -40,7 +42,7 @@
         <p style="margin: 5px 1.3px; font-size: 1.3rem; font-weight: 300; color: #eee;">ClipCup is a lightweight browser-based video editor. Light for all. Suitable for editing with mobile phones or computers in the browser.</p>
         <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;">
           <span style="font-size: 1.3rem; font-weight: 500; color: #eee;">Swipe down</span>
-          <div style="animation: ups-and-down-1 2.5s infinite;"><svg style="width: 24px; height: 24px;" viewBox="0 0 36 36"><path d="M 25 10 L 25 30 M 20 25 L 25 30 L 30 25" style="fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" /></svg></div>
+          <div style="animation: ups-and-down-1 2.5s infinite;"><svg style="width: 24px; height: 24px;" viewBox="0 0 36 36" aria-hidden="true"><path d="M 25 10 L 25 30 M 20 25 L 25 30 L 30 25" style="fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" /></svg></div>
         </div>
       </section>
       
@@ -58,7 +60,12 @@
     
     <!-- Project Page -->
     <div class="project-page" id="project">
-      
+      <div style="position: sticky; background: #555; padding: 5px; display: flex; flex-direction: column; gap: 5px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <a class="back-to-home" style="color: white;" href="#/home"><svg style="width: 24px; height: 24px;" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 24.9 L6 12 L12 6" style="fill: none; stroke: white;" /></svg></a>
+          <button class="create-project-btn"><span style="font-size: 1.5rem; font-weight: 300; color: black;">+</span> Create</button>
+        </div>
+      </div>
     </div>
     
     <script type="module" defer>
@@ -72,7 +79,12 @@
         
         document.querySelector('#createProjectBtn').onclick = () => {
           document.querySelector('.content-card-wrapper').style.display = "none";
-          document.querySelector('#project-page').style.display = 'flex';
+          document.querySelector('.project-page').style.display = "flex";
+        };
+        
+        document.querySelector('.back-to-home').onclick = () => {
+          document.querySelector('.content-card-wrapper').style.display = "flex";
+          document.querySelector('.project-page').style.display = "none";
         };
       })();
     </script>
