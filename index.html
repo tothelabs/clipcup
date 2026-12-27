@@ -57,7 +57,10 @@
         <p style="margin: 0 1.3px; padding: 1px 1.6px; font-size: 1.1rem; font-weight: 300; color: #d6d6d6;">There is no information yet.</p>
       </section>
       
-      <!--  -->
+      <!-- Footer -->
+      <section class="content-card" style="background: #e2e2e2;">
+        <p class="copyright-text" style="font-size: 1.1rem; font-weight: 500; color: #121212;">© <span id="year"></span> <a href="https://tothelabs.github.io/tothelabs" target="_blank" role="noopener noreferrer" aria-label="To The Labs Official Site">To The Labs</a></p>
+      </section>
     </main>
     
     <!-- Project Page -->
@@ -71,7 +74,8 @@
       
       // Run All
       (() => {
-        
+        "use strict";
+        document.querySelector('#year').innerText = new Date().getFullYear();
       })();
     </script>
   </body>
