@@ -17,7 +17,11 @@
       /* 4. Page */
       /* Project */ .project-page { display: none; flex-direction: column; animation: showItem 0.5s ease; }
       .create-project-btn { background: #f4f4f4; border: 0.5px solid #eee; border-radius: 5px; padding: 3.75px; display: flex; justify-content: center; align-items: center; font-size: 1.15rem; font-weight: 500; gap: 5px; transition: 0.2s ease-out; }
-      .create-project-btn:active { background: transparent; }
+      .create-project-btn:active { background: transparent; color: #eee; }
+      .stacked-grid-btn[contenteditable="true"]:active { background: #f4f4f4 !important; }
+      .stacked-grid-btn[contenteditable="true"]:active svg line[contenteditable="true"] { stroke: black !important; }
+      .stacking-grid-btn[contenteditable="true"]:active { background: white !important; }
+      .stacking-grid-btn[contenteditable="true"]:active svg rect[contenteditable="true"] { stroke: black !important; }
       
       /* 5. Animation */
       @keyframes showItem { 0% { opacity: 0; transform: translate(0, 50px); } 100% { opacity: 1; transform: translate(0, 0); } }
@@ -60,10 +64,18 @@
     
     <!-- Project Page -->
     <div class="project-page" id="project">
-      <div style="position: sticky; background: #555; padding: 5px; display: flex; flex-direction: column; gap: 5px;">
+      <!-- Header -->
+      <div style="position: sticky; background: #555; padding: 5px; display: flex; flex-direction: column; gap: 10px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <button class="back-to-home" style="background: transparent; border: none; color: white;"><svg style="width: 24px; height: 24px;" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 24.9 L6 12 L12 6" style="fill: none; stroke: white;" /></svg></button>
-          <button class="create-project-btn"><span style="font-size: 1.5rem; font-weight: 300; color: black;">+</span> Create</button>
+          <button class="create-project-btn"><span style="font-size: 1.5rem; font-weight: 300; color: black;" contenteditable="true">+</span> Create</button>
+        </div>
+        <div style="border: 1px solid #e2e2e2; border-radius: 5px; padding: 3.45px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 1.2rem; font-weight: 200; color: #e6e6e6;">Project grid style</span>
+          <div style="display: flex; gap: 5px;">
+            <button class="stacked-grid-btn" style="background: transparent; border: 0.5px solid #eee; border-radius: 5px; padding: 2.95px; transition: 0.5s ease;" contenteditable="true"><svg style="width: 22px; height: 22px;" contenteditable="true"><line x1="0" x2="130" y1="5" y2="5" style="stroke: #e4e4e4; transition: 0.5s ease;" contenteditable="true" /><line x1="10" x2="135" y1="12.25" y2="10" style="stroke: #e4e4e4; transition: 0.5s ease;" contenteditable="true" /><line x1="5" x2="140" y1="20" y2="15" style="stroke: #e4e4e4; transition: 0.5s ease;" contenteditable="true" /></svg></button>
+            <button class="stacking-grid-btn" style="background: transparent; border: 0.5px solid #eee; border-radius: 5px; padding: 2.95px; transition: 0.5s ease;" contenteditable="true"><svg style="width: 22px; height: 22px;" contenteditable="true"><rect style="width: 8px; height: 8px; x: 1; y: 3; fill: none; stroke: white; transition: 0.5s ease;" contenteditable="true" /><rect style="width: 8px; height: 8px; x: 12; y: 3; fill: none; stroke: white; transition: 0.5s ease;" contenteditable="true" /><rect style="width: 8px; height: 8px; x: 1; y: 13; fill: none; stroke: white; transition: 0.5s ease;" contenteditable="true" /><rect style="width: 8px; height: 8px; x: 12; y: 13; fill: none; stroke: white; transition: 0.5s ease;"contenteditable="true" /></svg></button>
+          </div>
         </div>
       </div>
     </div>
