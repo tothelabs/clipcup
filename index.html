@@ -17,11 +17,12 @@
       /* 4. Page */
       /* Project */ .project-page { display: none; flex-direction: column; animation: showItem 0.5s ease; }
       .create-project-btn { background: #f4f4f4; border: 0.5px solid #eee; border-radius: 5px; padding: 3.75px; display: flex; justify-content: center; align-items: center; font-size: 1.15rem; font-weight: 500; gap: 5px; transition: 0.2s ease-out; }
-      .create-project-btn:active { background: transparent; color: #eee; }
-      .stacked-grid-btn[contenteditable="true"]:active { background: #f4f4f4 !important; }
-      .stacked-grid-btn[contenteditable="true"]:active svg line[contenteditable="true"] { stroke: black !important; }
-      .stacking-grid-btn[contenteditable="true"]:active { background: white !important; }
-      .stacking-grid-btn[contenteditable="true"]:active svg rect[contenteditable="true"] { stroke: black !important; }
+      .create-project-btn:hover { background: transparent; color: #eee; }
+      .create-project-btn:hover span[contenteditable="true"] { color: #eee !important; }
+      .stacked-grid-btn[contenteditable="true"]:hover { background: #f4f4f4 !important; }
+      .stacked-grid-btn[contenteditable="true"]:hover svg line[contenteditable="true"] { stroke: black !important; }
+      .stacking-grid-btn[contenteditable="true"]:hover { background: white !important; }
+      .stacking-grid-btn[contenteditable="true"]:hover svg rect[contenteditable="true"] { stroke: black !important; }
       
       /* 5. Animation */
       @keyframes showItem { 0% { opacity: 0; transform: translate(0, 50px); } 100% { opacity: 1; transform: translate(0, 0); } }
@@ -68,7 +69,7 @@
       <div style="position: sticky; background: #555; padding: 5px; display: flex; flex-direction: column; gap: 10px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <button class="back-to-home" style="background: transparent; border: none; color: white;"><svg style="width: 24px; height: 24px;" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 24.9 L6 12 L12 6" style="fill: none; stroke: white;" /></svg></button>
-          <button class="create-project-btn"><span style="font-size: 1.5rem; font-weight: 300; color: black;" contenteditable="true">+</span> Create</button>
+          <button class="create-project-btn"><span style="font-size: 1.5rem; font-weight: 300; color: black; transition: 0.5s ease;" contenteditable="true">+</span> Create</button>
         </div>
         <div style="border: 1px solid #e2e2e2; border-radius: 5px; padding: 3.45px; display: flex; justify-content: space-between; align-items: center;">
           <span style="font-size: 1.2rem; font-weight: 200; color: #e6e6e6;">Project grid style</span>
@@ -78,6 +79,12 @@
           </div>
         </div>
       </div>
+      <div class="project-grid" style="padding: 5px; display: grid; grid-template-columns: repeat(1, 1fr); gap: 5px;" contenteditable="true"></div>
+    </div>
+    
+    <!-- Editor Page -->
+    <div class="editor-page">
+      
     </div>
     
     <script type="module" defer>
@@ -87,17 +94,15 @@
       // Run All
       (() => {
         "use strict";
+        
+        // 1. Copyright Text
         document.querySelector('#year').innerText = new Date().getFullYear();
         
-        document.querySelector('#createProjectBtn').onclick = () => {
-          document.querySelector('.content-card-wrapper').style.display = "none";
-          document.querySelector('.project-page').style.display = "flex";
-        };
+        // 2. Create Project Button
+        document.querySelector('#createProjectBtn').onclick = () => { document.querySelector('.content-card-wrapper').style.display = "none"; document.querySelector('.project-page').style.display = "flex"; };
         
-        document.querySelector('.back-to-home').onclick = () => {
-          document.querySelector('.content-card-wrapper').style.display = "flex";
-          document.querySelector('.project-page').style.display = "none";
-        };
+        // 3. Back To Landing Page
+        document.querySelector('.back-to-home').onclick = () => { document.querySelector('.content-card-wrapper').style.display = "flex"; document.querySelector('.project-page').style.display = "none"; };
       })();
     </script>
   </body>
