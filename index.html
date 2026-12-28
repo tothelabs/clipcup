@@ -15,7 +15,7 @@
       /* Card */ .content-card { width: 100%; height: 100%; border: 0.5px solid #656565; padding: 15px; display: flex; flex-direction: column; gap: 10px; animation: showItem 0.75s ease; }
       
       /* 4. Page */
-      /* Project */ .project-page { display: none; flex-direction: column; animation: showItem 0.5s ease; }
+      /* Project */ .project-page, .editor-page { display: none; flex-direction: column; animation: showItem 0.5s ease; } /* Editor Page Too */
       .create-project-btn { background: #f4f4f4; border: 0.5px solid #eee; border-radius: 5px; padding: 3.75px; display: flex; justify-content: center; align-items: center; font-size: 1.15rem; font-weight: 500; gap: 5px; transition: 0.2s ease-out; }
       .create-project-btn:hover { background: transparent; color: #eee; }
       .create-project-btn:hover span[contenteditable="true"] { color: #eee !important; }
@@ -84,7 +84,7 @@
     
     <!-- Editor Page -->
     <div class="editor-page">
-      
+      <canvas id="canvas"></canvas>
     </div>
     
     <script type="module" defer>
@@ -103,6 +103,9 @@
         
         // 3. Back To Landing Page
         document.querySelector('.back-to-home').onclick = () => { document.querySelector('.content-card-wrapper').style.display = "flex"; document.querySelector('.project-page').style.display = "none"; };
+        
+        // 4. Canvas
+        var canvas = new Cup.Renderer.Init(document.querySelector('#canvas'), window.innerWidth, window.innerHeight);
       })();
     </script>
   </body>
