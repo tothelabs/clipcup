@@ -13,13 +13,18 @@
       /* Main Content */
       #menu-btn { font-size: 2rem; font-weight: 300; color: #242424; transition: 0.4s ease; }
 
-      /* Navigation Button */ .nav-btn-container { width: 100%; max-height: 0; background: #444; display: flex; flex-direction: column; overflow: hidden; transition: 0.5s ease; } .nav-btn-container.show { max-height: 1000px; }
+      /* Navigation Button */ .nav-btn-container { width: 100%; max-height: 0; background: #444; display: flex; flex-direction: column; overflow: hidden; transition: 0.5s ease-in-out; } .nav-btn-container.show { max-height: 1000px; }
       .nav-btn { font-size: 1.1rem; font-weight: 500; color: lightgray; padding: 10px; transition: 0.3s ease; } .nav-btn:hover { color: white; }
 
       /* 3. Page */ /* Container */ .page-container { display: flex; animation: showItem 0.5s ease; }
       /* Content */ .page { width: 100%; height: 100%; display: none; flex-direction: column; animation: showItem 0.75s ease; } .page.active { display: flex; }
 
-      /* Home Page */ .link-icon { color: #bbb; transition: 0.5s ease; } .link-icon:hover { color: white; } .link-icon svg { width: 40px; height: 40px; fill: currentColor; }
+      /* Home Page */
+      .link-icon { color: #bbb; transition: 0.5s ease; } .link-icon:hover { color: white; } .link-icon svg { width: 40px; height: 40px; fill: currentColor; }
+
+      /* Project Page */
+      #back-to-home { background: none; color: black; border: none; }
+      #back-to-home svg { width: 24px; height: 24px; stroke: currentColor; }
 
       /* 4. Animation */
       @keyframes showHeader { from { opacity: 0; transform: translate(0, -100%); } to { opacity: 1; transform: translate(0, 0); } }
@@ -73,6 +78,24 @@
           <p class="copyright-text" style="font-size: 1.15rem; font-weight: 500; color: #e6e6e6;"></p>
         </div>
       </section>
+
+      <!-- Project -->
+      <section class="page">
+        <!-- Header -->
+        <div style="position: sticky; background: #e4e4e4; padding: 5px; top: 0; left: 0; z-index: 100;">
+          <button id="back-to-home">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Editor -->
+      <section class="page"></section>
+
+      <!-- Documentation -->
+      <section class="page"></section>
     </main>
     
     <script type="module" defer>
@@ -90,7 +113,23 @@
           document.querySelector('#menu-btn').style.transform = document.querySelector('.nav-btn-container').classList.contains('show') ? "rotate(180deg)" : "rotate(0deg)";
         };
 
-        // 2. Copyright Text
+        // 2. Navigation Button
+        document.querySelectorAll('.nav-btn').forEach((item, index) => {
+          item.onclick = () => {
+            document.querySelectorAll('.page').forEach(c => c.classList.remove('active'));
+            item.classList.add('active');
+
+            if (index === 0) {
+              document.querySelector('.main-header').style.display = "none";
+              document.querySelectorAll('.page')[1].classList.add('active');
+            } else if (index === 1) {
+              document.querySelector('.main-header').style.display = "none";
+              document.querySelectorAll('.page')[3].classList.add('active');
+            }
+          };
+        });
+
+        // 3. Copyright Text
         document.querySelector('.copyright-text').innerHTML = `© ${new Date().getFullYear()} <a style="font-size: 1.25rem; font-weight: 600; color: #e6e6e6;" href="https://tothelabs.github.io/tothelabs" target="_blank" rel="noopener noreferrer" aria-label="To The Labs Official Site">To The Labs</a>`;
       })();
     </script>
