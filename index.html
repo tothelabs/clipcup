@@ -85,7 +85,7 @@
         <div style="position: sticky; background: #e4e4e4; padding: 5px; top: 0; left: 0; z-index: 100;">
           <button id="back-to-home">
             <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="" />
+              <path d="M6 12 L12 6 M6 12 L12 18" />
             </svg>
           </button>
         </div>
@@ -129,7 +129,14 @@
           };
         });
 
-        // 3. Copyright Text
+        // 3. Back To Home Button
+        document.querySelector('.page:nth-of-type(2) #back-to-home').onclick = () => {
+          document.querySelector('.main-header').style.display = "flex";
+          document.querySelectorAll('.page')[0].classList.add('active');
+          document.querySelectorAll('.page')[1].classList.remove('active');
+        };
+
+        // 4. Copyright Text
         document.querySelector('.copyright-text').innerHTML = `© ${new Date().getFullYear()} <a style="font-size: 1.25rem; font-weight: 600; color: #e6e6e6;" href="https://tothelabs.github.io/tothelabs" target="_blank" rel="noopener noreferrer" aria-label="To The Labs Official Site">To The Labs</a>`;
       })();
     </script>
