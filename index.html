@@ -28,7 +28,7 @@
 
       #create-project-btn { width: 24px; height: 24px; background: white; border: none; border-radius: 5px; box-shadow: 0 0 1px 1px #555; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: 300; transition: 0.5s ease; } #create-project-btn:active { transform: scale(0.6); }
 
-      /* 4. Content Bar */ /* Container */ .content-bar-container { width: 100%; height: 100%; position: fixed; background: rgba(0,0,0,0.25); display: flex; flex-direction: column; opacity: 0; transform: translate(0, 100%); transition: 0.5s ease; top: 100%; left: 0; z-index: 200; }
+      /* 4. Content Bar */ /* Container */ .content-bar-container { width: 100%; height: 100%; position: fixed; background: rgba(0,0,0,0.25); display: flex; flex-direction: column; opacity: 0; transform: translate(0, 100%); overflow: hidden; transition: 0.5s ease; bottom: 0; left: 0; z-index: 200; transition: 0.5s ease; }
 
       /* 5. Animation */
       @keyframes showHeader { from { opacity: 0; transform: translate(0, -100%); } to { opacity: 1; transform: translate(0, 0); } }
@@ -107,10 +107,15 @@
 
       <!-- Documentation -->
       <section class="page"></section>
-
-      <!-- Content Bar -->
-      <div class="content-bar-container"></div>
     </main>
+
+    <!-- Content Bar -->
+    <div class="content-bar-container">
+      <!-- Create The Project -->
+      <div class="create-project-bar">
+        
+      </div>
+    </div>
     
     <script type="module" defer>
       // Initialization
