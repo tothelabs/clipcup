@@ -26,6 +26,13 @@
       #back-to-home { background: none; color: black; border: none; }
       #back-to-home svg { width: 24px; height: 24px; stroke: currentColor; }
 
+      #create-project-btn {
+        width: 24px; height: 24px;
+        background: white; border: none; border-radius: 5px; box-shadow: 0 0 1px 1px #555;
+        display: flex; justify-content: center; align-items: center;
+        font-size: 1.5rem; font-weight: 300;
+      }
+
       /* 4. Animation */
       @keyframes showHeader { from { opacity: 0; transform: translate(0, -100%); } to { opacity: 1; transform: translate(0, 0); } }
       @keyframes showItem { from { opacity: 0; transform: translate(0, 100%); } to { opacity: 1; transform: translate(0, 0); } }
@@ -82,12 +89,16 @@
       <!-- Project -->
       <section class="page">
         <!-- Header -->
-        <div style="position: sticky; background: #e4e4e4; padding: 5px; top: 0; left: 0; z-index: 100;">
+        <div style="position: sticky; background: #e4e4e4; padding: 5px; display: flex; justify-content: space-between; align-items: center; top: 0; left: 0; z-index: 100;">
           <button id="back-to-home">
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M6 12 L12 6 M6 12 L12 18" />
             </svg>
           </button>
+
+          <div style="display: flex; justify-content: center; align-items: center; gap: 5px;">
+            <button id="create-project-btn">+</button>
+          </div>
         </div>
       </section>
 
@@ -97,6 +108,12 @@
       <!-- Documentation -->
       <section class="page"></section>
     </main>
+
+    <!-- Content Bar -->
+    <div class="content-bar-container">
+      <!-- Create Project -->
+      <div class="create-project-bar"></div>
+    </div>
     
     <script type="module" defer>
       // Initialization
