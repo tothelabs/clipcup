@@ -118,7 +118,7 @@
         <div style="position: relative; padding: 0 2.5px; display: flex; justify-content: space-between; align-items: center;">
           <div style="padding: 0 5px;"></div>
           <div class="swiping" style="position: absolute; width: 45px; height: 5px; background: #888; border-radius: 10px; top: 5px; left: 44.25%;"></div>
-          <span style="font-size: 1.5rem; font-weight: 500; color: #222;">&#10005;</span>
+          <span class="close-btn" style="font-size: 1.5rem; font-weight: 500; color: #222;">&#10005;</span>
         </div>
       </div>
     </div>
@@ -172,7 +172,13 @@
           e.preventDefault();
         };
 
-        // 6. Copyright Text
+        // 6. Close Button
+        document.querySelector('#create-project .close-btn').onclick = () => {
+          document.querySelector('.content-bar-container').style = "opacity: 0; transform: translate(0, 100%);";
+          document.querySelector('#create-project').style = "display: none;";
+        };
+
+        // 7. Copyright Text
         document.querySelector('.copyright-text').innerHTML = `© ${new Date().getFullYear()} <a style="font-size: 1.25rem; font-weight: 600; color: #e6e6e6;" href="https://tothelabs.github.io/tothelabs" target="_blank" rel="noopener noreferrer" aria-label="To The Labs Official Site">To The Labs</a>`;
       })();
     </script>
