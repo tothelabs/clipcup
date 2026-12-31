@@ -117,7 +117,7 @@
       <div class="content-bar" id="create-project">
         <div style="position: relative; padding: 0 2.5px; display: flex; justify-content: space-between; align-items: center;">
           <div style="padding: 0 5px;"></div>
-          <div class="swiping" style="position: absolute; width: 45px; height: 5px; background: #888; border-radius: 10px; top: 5px; left: 44.25%;"></div>
+          <div id="drag-handle" style="position: absolute; width: 45px; height: 5px; background: #888; border-radius: 10px; top: 5px; left: 44.25%;"></div>
           <span class="close-btn" style="font-size: 1.5rem; font-weight: 500; color: #222;">&#10005;</span>
         </div>
       </div>
@@ -168,11 +168,7 @@
         };
 
         // 5. Swiper Bar
-        document.querySelector('#create-project .swiping').ontouchmove = (e) => {
-          e.preventDefault();
-
-          document.querySelector('#create-project').style.bottom = e.clientY - document.querySelector('#create-project .swiping').offsetBottom;
-        };
+        
 
         // 6. Close Button
         document.querySelector('#create-project .close-btn').onclick = () => {
