@@ -168,8 +168,10 @@
         };
 
         // 5. Swiper Bar
-        document.querySelector('#create-project .swiping').onpointerstart = (e) => {
+        document.querySelector('#create-project .swiping').ontouchmove = (e) => {
           e.preventDefault();
+
+          document.querySelector('#create-project').style.bottom = e.clientY - document.querySelector('#create-project .swiping').offsetBottom;
         };
 
         // 6. Close Button
