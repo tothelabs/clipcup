@@ -120,7 +120,11 @@
           <div id="drag-handle" style="position: absolute; width: 25px; height: 5px; background: #888; border-radius: 10px; top: 5px; left: 46.75%;"></div>
           <span class="close-btn" style="font-size: 1.5rem; font-weight: 500; color: #222;">&#10005;</span>
         </div>
-        
+        <span style="font-size: 1.4rem; font-weight: 500; color: #111; text-align: center;">Preset</span>
+        <div style="border: 1px solid #262626; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; overflow: hidden;">
+          <span class="choose-btn active">Custom</span>
+          <span class="choose-btn">Choose</span>
+        </div>
       </div>
     </div>
     
@@ -185,7 +189,6 @@
         document.querySelector('#drag-handle').ontouchend = () => {
           document.querySelector('.bottom-sheet-container').style.transition = "0.5s ease";
           if (currentY > 80) { document.querySelector('.bottom-sheet-container').style = "opacity: 0; transform: translate(0, 100%);"; } else { document.querySelector('.bottom-sheet-container').style = "opacity: 1; transform: translate(0, 0);"; }
-
           currentY = 0;
         };
         
