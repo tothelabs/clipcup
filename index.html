@@ -38,6 +38,8 @@
       /* Project */
       .size-canvas-container { display: none; flex-direction: column; gap: 5px; } .size-canvas-container.active { display: flex; }
 
+      #canvas-size-example { width: 0; height: 0; border: 1px solid #111; transition: 0.25s ease; }
+
       /* 7. Animation */
       @keyframes showHeader { from { opacity: 0; transform: translate(0, -100%); } to { opacity: 1; transform: translate(0, 0); } }
       @keyframes showItem { from { opacity: 0; transform: translate(0, 100%); } to { opacity: 1; transform: translate(0, 0); } }
@@ -132,7 +134,19 @@
           <span class="choose-btn">Choose</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 5px;">
-          <div class="size-canvas-container active"></div>
+          <div class="size-canvas-container active">
+            <div id="canvas-size-example"></div>
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;">
+              <label>
+                Width
+                <input type="number" />
+              </label>
+              <label>
+                Height
+                <input type="number" />
+              </label>
+            </div>
+          </div>
           <div class="size-canvas-container"></div>
         </div>
       </div>
