@@ -38,7 +38,7 @@
       /* Project */
       .size-canvas-container { display: none; flex-direction: column; gap: 5px; } .size-canvas-container.active { display: flex; }
 
-      #canvas-size-example { width: 0; height: 0; border: 1px solid #111; transition: 0.25s ease; }
+      #canvas-size-example { width: 0; height: 0; border: 1px solid #111; transition: 0.25s ease; display: flex; justify-content: center; align-items: center; }
 
       /* 7. Animation */
       @keyframes showHeader { from { opacity: 0; transform: translate(0, -100%); } to { opacity: 1; transform: translate(0, 0); } }
@@ -137,14 +137,14 @@
           <div class="size-canvas-container active">
             <div id="canvas-size-example"></div>
             <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;">
-              <label>
-                Width
-                <input type="number" />
-              </label>
-              <label>
-                Height
-                <input type="number" />
-              </label>
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span>Width</span>
+                <input type="number" placeholder="Custom Width Preset" value="0" required>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span>Height</span>
+                <input type="number" placeholder="Custom Height Preset" value="0" required>
+              </div>
             </div>
           </div>
           <div class="size-canvas-container"></div>
