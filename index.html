@@ -38,7 +38,7 @@
       /* Project */
       .size-canvas-container { display: none; flex-direction: column; gap: 5px; } .size-canvas-container.active { display: flex; }
 
-      #canvas-size-example { width: 0; height: 0; border: 1px solid #111; transition: 0.25s ease; display: flex; justify-content: center; align-items: center; }
+      #canvas-size-example { width: 0; height: 0; border: 1px solid #111; transition: 0.25s ease; }
 
       #set-width-preset-input, #set-height-preset-input { background: #d2d2d2; border: 1px solid #222; border-radius: 5px; padding: 5px; font-size: 1.15rem; font-weight: 300; outline: none; transition: 0.3s ease; }
       #set-width-preset-input:focus, #set-height-preset-input:focus { border: 1.5px solid limegreen; }
@@ -138,6 +138,7 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 5px;">
           <div class="size-canvas-container active">
+            <div style="display: flex; justify-content: center; align-items: center;"></div>
             <div id="canvas-size-example"></div>
             <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;">
               <div style="display: flex; flex-direction: column; gap: 2px;">
@@ -182,13 +183,8 @@
           item.onclick = () => {
             document.querySelectorAll('.page').forEach(c => c.classList.remove('active'));
 
-            if (index === 0) {
-              document.querySelector('.main-header').style.display = "none";
-              document.querySelectorAll('.page')[1].classList.add('active');
-            } else if (index === 1) {
-              document.querySelector('.main-header').style.display = "none";
-              document.querySelectorAll('.page')[3].classList.add('active');
-            }
+            if (index === 0) { document.querySelector('.main-header').style.display = "none"; document.querySelectorAll('.page')[1].classList.add('active'); }
+            else if (index === 1) { document.querySelector('.main-header').style.display = "none"; document.querySelectorAll('.page')[3].classList.add('active'); }
           };
         });
 
