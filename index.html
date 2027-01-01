@@ -117,9 +117,10 @@
       <div class="bottom-sheet" id="create-project">
         <div style="position: relative; padding: 0 2.5px; display: flex; justify-content: space-between; align-items: center;">
           <div style="padding: 0 5px;"></div>
-          <div id="drag-handle" style="position: absolute; width: 45px; height: 5px; background: #888; border-radius: 10px; top: 5px; left: 44.25%;"></div>
+          <div id="drag-handle" style="position: absolute; width: 25px; height: 5px; background: #888; border-radius: 10px; top: 5px; left: 46.75%;"></div>
           <span class="close-btn" style="font-size: 1.5rem; font-weight: 500; color: #222;">&#10005;</span>
         </div>
+        
       </div>
     </div>
     
@@ -179,7 +180,7 @@
         var startY = 0, currentY = 0;
         document.querySelector('#drag-handle').ontouchstart = (e) => { startY = e.touches[0].clientY; document.querySelector('.bottom-sheet-container').style.transition = "none"; };
 
-        document.querySelector('#drag-handle').ontouchmove = (e) => { currentY = Math.max(0, e.touches[0].clientY - startY); document.querySelector('.bottom-sheet-container').style.transform = `translate(0, ${currentY})`; };
+        document.querySelector('#drag-handle').ontouchmove = (e) => { currentY = Math.max(0, e.touches[0].clientY - startY); document.querySelector('.bottom-sheet-container').style.transform = `translate(0, ${currentY}px)`; };
 
         document.querySelector('#drag-handle').ontouchend = () => {
           document.querySelector('.bottom-sheet-container').style.transition = "0.5s ease";
