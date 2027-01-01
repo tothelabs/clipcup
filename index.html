@@ -142,7 +142,6 @@
         document.querySelectorAll('.nav-btn').forEach((item, index) => {
           item.onclick = () => {
             document.querySelectorAll('.page').forEach(c => c.classList.remove('active'));
-            item.classList.add('active');
 
             if (index === 0) {
               document.querySelector('.main-header').style.display = "none";
@@ -161,20 +160,34 @@
           document.querySelectorAll('.page')[1].classList.remove('active');
         };
 
-        // 4. Create Project Button
+        // 4. Sheet
+        // Button
         document.querySelector('#create-project-btn').onclick = () => {
           document.querySelector('.bottom-sheet-container').style = "opacity: 1; transform: translate(0, 0);";
           document.querySelector('#create-project').style = "display: flex;";
         };
-
-        // 5. Swiper Bar
         
-
-        // 6. Close Button
-        document.querySelector('#create-project .close-btn').onclick = () => {
+        document.querySelector('.bottom-sheet .close-btn').onclick = () => {
           document.querySelector('.bottom-sheet-container').style = "opacity: 0; transform: translate(0, 100%);";
           document.querySelector('#create-project').style = "display: none;";
         };
+
+        // Container
+        document.querySelector('.bottom-sheet-container').onclick = () => document.querySelector('.bottom-sheet-container').style = "opacity: 0; transform: translate(0, 100%);";
+
+        // Swipe
+        var startY = 0, currentY = 0;
+        document.querySelector('#drag-handle').ontouchstart = (e) => { startY = e.touches[0].clientY; document.querySelector('.bottom-sheet-container').style.transition = "none"; };
+
+        document.querySelector('#drag-handle').ontouchmove = (e) => { currentY = Math.max(0, e.touches[0].clientY - startY); document.querySelector('.bottom-sheet-container').style.transform = `translate(0, ${currentY})`; };
+
+        document.querySelector('#drag-handle').ontouchend = () => {
+          document.querySelector('.bottom-sheet-container').style.transition = "0.5s ease";
+          if (currentY > 80) { document.querySelector('.bottom-sheet-container').style = "opacity: 0; transform: translate(0, 100%);"; } else { document.querySelector('.bottom-sheet-container').style = "opacity: 1; transform: translate(0, 0);"; }
+
+          currentY = 0;
+        };
+        
 
         // 7. Copyright Text
         document.querySelector('.copyright-text').innerHTML = `© ${new Date().getFullYear()} <a style="font-size: 1.25rem; font-weight: 600; color: #e6e6e6;" href="https://tothelabs.github.io/tothelabs" target="_blank" rel="noopener noreferrer" aria-label="To The Labs Official Site">To The Labs</a>`;
