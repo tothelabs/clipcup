@@ -138,8 +138,9 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 5px;">
           <div class="size-canvas-container active">
-            <div style="display: flex; justify-content: center; align-items: center;"></div>
-            <div id="canvas-size-example"></div>
+            <div style="display: flex; justify-content: center; align-items: center;">
+              <div id="canvas-size-example"></div>
+            </div>
             <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;">
               <div style="display: flex; flex-direction: column; gap: 2px;">
                 <span>Width</span>
@@ -232,6 +233,10 @@
             else if (index === 1) document.querySelectorAll('.size-canvas-container')[1].classList.add('active');
           };
         });
+
+        document.querySelector('#set-width-preset-input').oninput = () => document.querySelector('#size-canvas-example').style.width = document.querySelector('#set-width-preset-input').value;
+
+        document.querySelector('#set-height-preset-input').oninput = () => document.querySelector('#size-canvas-example').style.height = document.querySelector('#set-height-preset-input').value;
       })();
     </script>
   </body>
