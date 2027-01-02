@@ -235,11 +235,15 @@
         });
 
         function updatePreview() {
-          var w = Number();
+          var w = Number(document.querySelector('#set-width-preset-input').value); var h = Number(document.querySelector('#set-height-preset-input').value);
+
+          if (w <= 0 || h <= 0) { document.querySelector('#canvas-size-example').style.width = "0"; document.querySelector('#canvas-size-example').style.height = "0"; return; }
+
+          var scale = Math.min(200 / w, 200 / h); document.querySelector('#canvas-size-example').style.width = `${w * scale}px`; document.querySelector('#canvas-size-example').style.height = `${h * scale}px`;
         }
 
-        document.querySelector('#set-width-preset-input').oninput = () => document.querySelector('#canvas-size-example').style.width = `${document.querySelector('#set-width-preset-input').value}px`;
-        document.querySelector('#set-height-preset-input').oninput = () => document.querySelector('#canvas-size-example').style.height = `${document.querySelector('#set-height-preset-input').value}px`;
+        document.querySelector('#set-width-preset-input').oninput = () => updatePreview;
+        document.querySelector('#set-height-preset-input').oninput = () => updatePreview;
       })();
     </script>
   </body>
