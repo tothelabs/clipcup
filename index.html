@@ -242,9 +242,7 @@
           var scale = Math.min(200 / w, 200 / h); document.querySelector('#canvas-size-example').style.width = `${w * scale}px`; document.querySelector('#canvas-size-example').style.height = `${h * scale}px`;
         }
 
-        document.querySelector('#set-width-preset-input').oninput = () => updatePreview;
-        document.querySelector('#set-height-preset-input').oninput = () => updatePreview;
-        updatePreview();
+        document.querySelector('#set-width-preset-input').oninput = () => updatePreview; document.querySelector('#set-height-preset-input').oninput = () => updatePreview; updatePreview();
       })();
     </script>
   </body>
